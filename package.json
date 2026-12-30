@@ -1,7 +1,7 @@
 {
   "name": "torget-app",
   "version": "1.0.0",
-  "main": "Server.js",
+  "main": "server.js",
   "scripts": {
   "test": "echo \"Error: no test specified\" && exit 1",
   "build:css": "postcss Public/css/main.css -o Public/css/main.min.css --no-map",
@@ -10,9 +10,9 @@
   "prestart": "npm run build:css"
   },
   "keywords": [],
-  "author": "",
+  "author": "Ahmed Alshaikh",
   "license": "ISC",
-  "description": "",
+  "description": "Rubrikkside med annonser, meldinger og lagrede søk",
   "dependencies": {
     "@sentry/node": "^9.12.0",
     "@sentry/profiling-node": "^9.12.0",
