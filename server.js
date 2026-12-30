@@ -167,7 +167,7 @@ app.use('/uploads', express.static('uploads', { setHeaders: setStaticCacheHeader
 app.use('/.well-known', express.static(path.join(__dirname, '.well-known'), { setHeaders: setStaticCacheHeaders }));
 
 const sessionStore = new MySQLStore({}, pool);
-app.use(session({
+const sessionMiddleware = session({
     store: sessionStore,
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -178,7 +178,10 @@ app.use(session({
         httpOnly: true,
         sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax'
     }
-}));
+});
+app.use(sessionMiddleware);
+// Socket.IO needs the session to know who is connected
+io.engine.use(sessionMiddleware);
 
 app.use((req, res, next) => { 
     res.locals.user = req.session.user || null;

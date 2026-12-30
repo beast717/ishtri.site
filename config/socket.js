@@ -11,9 +11,12 @@ function initializeSocket(server) {
             console.log(`New client connected: ${socket.id}`);
         }
 
-        socket.on('authenticate', (userId) => {
+        // The user comes from the session, never from what the browser sends
+        socket.on('authenticate', () => {
+            const userId = socket.request.session?.brukerId;
             if (!userId) return;
             const userIdStr = String(userId); // Use consistent type for map key
+            socket.userId = userId;
             activeUsers.set(userIdStr, socket.id);
             
             // Join user to their own room for direct messaging
@@ -45,9 +48,10 @@ function initializeSocket(server) {
 
         // Handle typing status
         socket.on('typing', (data) => {
+            if (!socket.userId || !data?.receiverId) return;
             // Emit to receiver's room
             io.to(String(data.receiverId)).emit('userTyping', {
-                senderId: data.senderId,
+                senderId: socket.userId,
                 senderName: data.senderName,
                 productdID: data.productdID,
                 isTyping: data.isTyping
@@ -56,10 +60,11 @@ function initializeSocket(server) {
 
         // Handle read receipts
         socket.on('messageRead', (data) => {
+            if (!socket.userId || !data?.senderId) return;
             // Emit to sender's room
             io.to(String(data.senderId)).emit('messageReadReceipt', {
                 messageId: data.messageId,
-                readerId: data.readBy
+                readerId: socket.userId
             });
         });
 
