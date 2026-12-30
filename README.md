@@ -1,52 +1,57 @@
-Ishtri.site - Fullstack Marketplace
+# Ishtri
 
-Dette er en fullstack rubrikkannonseside (type finn.no) utviklet for kjøp og salg av alt fra biler og båter til eiendom og torget. Prosjektet demonstrerer min evne til å bygge en komplett webapplikasjon fra bunnen av og rulle den ut i et profesjonelt skymiljø.
-🚀 Demo & Deployment
+En rubrikkside i samme gate som finn.no. Brukere kan legge ut annonser for torget, bil, båt, MC, eiendom og jobb, og sende meldinger til hverandre. Siden finnes på engelsk og arabisk.
 
-Nettsiden er aktiv og rullert på en Google Cloud VM ved bruk av Linux (Debian).
-🛠 Tech Stack
+Jeg har laget prosjektet alene, og satt det opp på en Debian-VM i Google Cloud.
 
-Prosjektet er bygget med moderne verktøy for å sikre en responsiv og funksjonell brukeropplevelse:
+## Hva den gjør
 
-    Frontend: JavaScript (vanilla), HTML5, CSS3 og EJS (Embedded JavaScript templates) for dynamisk gjengivelse av innhold.
+- Registrering med e-postbekreftelse, innlogging med passord eller Google, og glemt passord
+- Annonser med opptil fem bilder, og egne felter for bil, eiendom og jobb
+- Søk og filtre på blant annet by, årsmodell, kilometerstand og drivstoff
+- Meldinger mellom kjøper og selger i sanntid
+- Favoritter
+- Lagrede søk: serveren ser etter nye annonser hvert femte minutt og varsler deg når noe passer
+- Bilder skaleres ned ved behov og mellomlagres som WebP eller AVIF
 
-    Backend: Node.js med Express-rammeverket.
+## Teknologi
 
-    Database: MySQL for sikker og strukturert lagring av brukere, annonser og kategorier.
+| Del | Brukt |
+| --- | --- |
+| Backend | Node.js, Express, Socket.IO |
+| Database | MySQL |
+| Frontend | EJS og vanlig JavaScript, uten rammeverk |
+| Annet | sharp (bilder), Nodemailer (e-post), Sentry (feillogging) |
 
-    Infrastruktur: Google Cloud Platform (Compute Engine), Linux, og versjonskontroll via GitHub.
+## Mapper
 
-✨ Hovedfunksjoner
+```
+server.js    oppsett av Express, økter, ruter og jobben som sjekker lagrede søk
+routes/      API og sider
+services/    lagrede søk og varsler
+config/      database, e-post, opplasting og Socket.IO
+views/       EJS-maler
+Public/      CSS, JavaScript, bilder og språkfiler
+```
 
-    Kategoristyring: Egne seksjoner for Biler, Båter, Eiendom og Torget.
+## Kjøre lokalt
 
-    Brukerhåndtering: Registrering og innlogging for å legge ut annonser.
+Du trenger Node.js 18 eller nyere, og en MySQL-database.
 
-    Dynamisk søk: Finn frem til spesifikke objekter raskt og enkelt.
+```bash
+git clone https://github.com/beast717/ishtri.site.git
+cd ishtri.site
+npm install
+cp .env.example .env    # fyll inn egne verdier
+mkdir -p uploads
+npm start
+```
 
-    Responsivt design: Fungerer like godt på mobil som på desktop.
+Siden åpner på http://localhost:3000.
 
-🔧 Installasjon (Lokal kjøring)
+Databaseskjemaet ligger ikke i repoet ennå, så tabellene må lages for hånd før siden virker.
 
-Hvis du vil teste prosjektet lokalt:
+## Mangler
 
-    Klone repoet:
-    Bash
-
-    git clone https://github.com/beast717/ishtri.site.git
-
-    Installer avhengigheter:
-    Bash
-
-    npm install
-
-    Konfigurer databasen:
-
-        Opprett en MySQL-database.
-
-        Legg til dine database-credentials i en .env-fil (se example.env hvis tilgjengelig).
-
-    Start serveren:
-    Bash
-
-    npm start
+- Et SQL-skript som setter opp databasen
+- Automatiske tester
