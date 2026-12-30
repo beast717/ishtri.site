@@ -38,11 +38,22 @@ router.put('/unsold/:productdID', isAuthenticated, async (req, res, next) => {
 });
 
 // Delete product endpoint
-router.delete('/delete-product/:id', async (req, res, next) => {
+router.delete('/delete-product/:id', isAuthenticated, async (req, res, next) => {
     const connection = await pool.promise().getConnection();
     
     try {
         await connection.beginTransaction();
+
+        // Only the owner can delete an ad
+        const [owned] = await connection.query(
+            'SELECT productdID FROM products WHERE productdID = ? AND brukerId = ?',
+            [req.params.id, req.session.brukerId]
+        );
+
+        if (owned.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({ error: 'Product not found' });
+        }
 
         // 1. Delete from child tables first
         await connection.query(
